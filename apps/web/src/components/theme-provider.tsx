@@ -35,6 +35,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+
+    document.documentElement.classList.add("theme-transition");
+    const timeout = window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-transition");
+    }, 320);
+
+    return () => window.clearTimeout(timeout);
   }, [theme]);
 
   const value = useMemo<ThemeContextValue>(
