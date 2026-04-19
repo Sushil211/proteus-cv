@@ -92,3 +92,7 @@ pnpm dev
 - Provider-agnostic AI and scraper interfaces.
 - Async job orchestration with Dramatiq and Redis, with inline fallback for local development.
 - HTML and PDF rendering from the same Jinja template system for review parity.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
