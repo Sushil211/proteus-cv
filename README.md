@@ -26,6 +26,7 @@ Proteus CV is a production-oriented resume tailoring platform for technical cand
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
+brew install just
 just backend-dev
 ```
 
