@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ profile.title }} Export</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fcfaf4;
+        --ink: #122117;
+        --muted: #5d685d;
+        --accent: #17664f;
+        --rule: #d8d1bf;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #ece7d9;
+        color: var(--ink);
+        font-family: "Georgia", "Times New Roman", serif;
+      }
+      .page {
+        max-width: 860px;
+        margin: 24px auto;
+        padding: 40px 48px;
+        background: var(--paper);
+        box-shadow: 0 16px 40px rgba(18, 33, 23, 0.12);
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 18px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 2rem;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      article + article {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--rule);
+      }
+      h2 {
+        color: var(--accent);
+        font-size: 1rem;
+        margin: 24px 0 8px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      ul {
+        margin: 8px 0 0 20px;
+        padding: 0;
+      }
+      p, li {
+        line-height: 1.6;
+      }
+      .doc-label {
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>{{ profile.title }}</h1>
+          <div class="meta">{{ profile.headline or "" }}</div>
+        </div>
+        <div class="meta">
+          <div>{{ job_post.title or "Target Role" }}</div>
+          <div>{{ job_post.company_name or job_post.source_name or "Imported Job" }}</div>
+        </div>
+      </header>
+
+      {% for document in documents %}
+      <article>
+        <div class="doc-label">{{ document.doc_type.replace('_', ' ') }}</div>
+        <h1>{{ document.title }}</h1>
+        {{ document.content_html | safe }}
+      </article>
+      {% endfor %}
+    </main>
+  </body>
+</html>
+

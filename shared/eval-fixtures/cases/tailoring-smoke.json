@@ -1,0 +1,15 @@
+{
+  "profile_summary": "Backend engineer with Python, FastAPI, React, PostgreSQL, Redis, Docker, and CI/CD experience.",
+  "profile_source_text": [
+    "Built Python and FastAPI services for a payments platform.",
+    "Delivered React dashboards for operational teams.",
+    "Improved CI pipeline throughput by 20% using Docker and GitHub Actions."
+  ],
+  "job_description": "Senior Backend Engineer. Required: Python, FastAPI, PostgreSQL, Docker. Preferred: React.",
+  "expected_signals": {
+    "must_match_skills": ["python", "fastapi", "docker"],
+    "minimum_coverage_score": 75,
+    "expected_doc_types": ["resume", "cover_letter"]
+  }
+}
+
